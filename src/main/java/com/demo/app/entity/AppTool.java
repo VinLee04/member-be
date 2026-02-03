@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -33,8 +35,15 @@ public class AppTool {
 
     @Column(name = "description", length = 100)
     String description;
-    
+
     @Column(name = "logo", nullable = false, length = 50)
     String logo;
-    
+
+    @OneToOne
+    @JoinColumn(name = "requester_id", referencedColumnName = "id")
+    User requester;
+
+    @Column(name = "is_accepted")
+    Boolean isAccepted;
+
 }

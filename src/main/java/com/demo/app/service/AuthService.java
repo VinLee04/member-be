@@ -11,7 +11,6 @@ import com.demo.app.entity.User;
 import com.demo.app.exception.AppException;
 import com.demo.app.exception.ErrorCode;
 import com.demo.app.mapper.UserMapper;
-import com.demo.app.repository.RoleRepository;
 import com.demo.app.repository.UserRepository;
 import com.demo.app.type.DirNameEnum;
 import com.demo.app.type.RoleType;
@@ -118,8 +117,7 @@ public class AuthService {
 
 
     public String refreshToken() {
-        User user = userService.getByEmail(SecurityUtil.getCurrentUserLogin()
-                .orElseThrow(() -> new AppException(ErrorCode.EMAIL_NOT_FOUND)));
+        User user = getCurrentUserLogin();
 
         boolean checkExpiresAtAfterNow = securityUtil.checkValidRefreshToken(user.getRefToken());
         if (!checkExpiresAtAfterNow) {
@@ -174,17 +172,17 @@ public class AuthService {
         userRepo.save(verifiedUser);
     }
 
-    public User getCurrentUser() {
-        return userService.getByEmail(SecurityUtil.getCurrentUserLogin()
-                .orElseThrow(() -> new AppException(ErrorCode.UNAUTHENTICATED)));
+    public User getCurrentUserLogin() {
+        String email = SecurityUtil.getCurrentUserLogin()
+                .orElseThrow(() -> new AppException(ErrorCode.UNAUTHENTICATED));
+
+        return userRepo.findByEmail(email).orElseThrow(() -> new AppException(ErrorCode.UNAUTHENTICATED));
     }
 
     public void logout() {
-//        User user = userService.getUserByEmail(SecurityUtil.getCurrentUserLogin()
-//                .orElseThrow(() -> new AppException(ErrorCode.EMAIL_NOT_FOUND)));
-//
-//        user.setRefToken(null);
+        User user = getCurrentUserLogin();
+        user.setRefToken(null);
+        userRepo.save(user);
         SecurityContextHolder.getContext().setAuthentication(null);
-//        userRepo.save(user);
     }
 }

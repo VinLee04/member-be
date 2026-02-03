@@ -1,9 +1,12 @@
 package com.demo.app.service;
 
+import com.demo.app.dto.common.IntStringRes;
 import com.demo.app.dto.request.programming_tool.ProgrammingToolCreationReq;
 import com.demo.app.dto.request.programming_tool.ProgrammingToolUpdateReq;
+import com.demo.app.dto.response.programming_tool.ProgrammingToolManagementRes;
 import com.demo.app.dto.response.programming_tool.ProgrammingToolRes;
 import com.demo.app.entity.ProgrammingTool;
+import com.demo.app.entity.User;
 import com.demo.app.exception.AppException;
 import com.demo.app.exception.ErrorCode;
 import com.demo.app.mapper.ProgrammingToolMapper;
@@ -22,19 +25,29 @@ public class ProgrammingToolService {
 
     ProgrammingToolRepository repo;
     ProgrammingToolMapper mapper;
+    AuthService authService;
 
-    public List<ProgrammingToolRes> getAll() {
-        return repo.findAll().stream().map(mapper::entityToEntityRes).toList();
+    public List<ProgrammingToolManagementRes> getAllManagement() {
+        return repo.getAllProgrammingToolsManagement();
+    }
+
+    public List<IntStringRes> getListIdAndName() {
+        return repo.getListIdAndName();
     }
 
     public ProgrammingToolRes createOne(ProgrammingToolCreationReq creationReq) {
         checkIfNameExisted(creationReq.getName());
-        return mapper.entityToEntityRes(repo.save(mapper.entityCreationReqToEntity(creationReq)));
+        User requester = authService.getCurrentUserLogin();
+        return mapper.entityToEntityRes(repo.save(mapper.entityCreationReqToEntity(creationReq, requester)));
     }
 
     public ProgrammingToolRes updateOne(ProgrammingToolUpdateReq updateReq) {
         // Make Later (chưa check name trùng với cái khác)
-        return mapper.entityToEntityRes(repo.save(mapper.entityUpdateReqToEntity(updateReq)));
+
+        ProgrammingTool programmingTool = getById(updateReq.getId());
+        mapUpdateRequestToEntity(updateReq, programmingTool);
+
+        return mapper.entityToEntityRes(repo.save(programmingTool));
     }
 
     public List<String> deleteList(List<Integer> programmingToolIds) {
@@ -48,14 +61,18 @@ public class ProgrammingToolService {
         }
     }
 
+    private ProgrammingTool getById(int id) {
+        return repo.findById(id).orElseThrow(() -> new AppException(ErrorCode.PROGRAMMING_TOOL_NAME_EXISTED));
+    }
 
-    public List<ProgrammingToolRes> createList(List<ProgrammingToolCreationReq> creationRequests) {
-        List<ProgrammingTool> programmingTools = creationRequests.stream()
-                .map(mapper::entityCreationReqToEntity)
-                .toList();
+    private void mapUpdateRequestToEntity(ProgrammingToolUpdateReq updateReq, ProgrammingTool entity) {
+        entity.setName(updateReq.getName());
+        entity.setDescription(updateReq.getDescription());
+        entity.setIsAccepted(updateReq.isAccepted());
+    }
 
-        repo.saveAll(programmingTools);
-        return programmingTools.stream().map(mapper::entityToEntityRes).toList();
+    public void acceptListByIds(List<Integer> ids) {
+        repo.acceptListByIds(ids);
     }
 
 }

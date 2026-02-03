@@ -1,9 +1,12 @@
 package com.demo.app.controller;
 
 import com.demo.app.dto.common.ApiResponse;
+import com.demo.app.dto.common.IntStringRes;
 import com.demo.app.dto.request.app_tool.AppToolCreationReq;
 import com.demo.app.dto.request.app_tool.AppToolUpdateReq;
+import com.demo.app.dto.response.app_tool.AppToolManagementRes;
 import com.demo.app.dto.response.app_tool.AppToolResponse;
+import com.demo.app.dto.response.app_tool.AppToolShortInfoWithLogoRes;
 import com.demo.app.service.AppToolService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -29,9 +32,19 @@ public class AppToolController {
 
     AppToolService service;
 
-    @GetMapping
-    public ApiResponse<List<AppToolResponse>> getAllAppTools() {
-        return ApiResponse.<List<AppToolResponse>>builder().data(service.getAll()).build();
+    @GetMapping("/management")
+    public ApiResponse<List<AppToolManagementRes>> getAllAppTools() {
+        return ApiResponse.<List<AppToolManagementRes>>builder().data(service.getAllManagement()).build();
+    }
+
+    @GetMapping("/key")
+    public ApiResponse<List<IntStringRes>> getListIdAndName() {
+        return ApiResponse.<List<IntStringRes>>builder().data(service.getListIdAndName()).build();
+    }
+
+    @GetMapping("/key-logo")
+    public ApiResponse<List<AppToolShortInfoWithLogoRes>> getListIdAndNameAndLogo() {
+        return ApiResponse.<List<AppToolShortInfoWithLogoRes>>builder().data(service.getListIdAndNameAndLogo()).build();
     }
 
     @PostMapping
@@ -44,10 +57,15 @@ public class AppToolController {
         return ApiResponse.<AppToolResponse>builder().data(service.updateAppTool(updateReq, logo)).build();
     }
 
+    @PutMapping("/accept")
+    public ApiResponse<Void> acceptListByIds(@RequestBody List<Integer> ids) {
+        service.acceptListByIds(ids);
+        return ApiResponse.<Void>builder().build();
+    }
+
     @DeleteMapping
     public ApiResponse<List<String>> deleteList(@RequestBody List<Integer> listIdsReq) {
         return ApiResponse.<List<String>>builder().data(service.deleteListAppToolsByIds(listIdsReq)).build();
     }
-
 
 }

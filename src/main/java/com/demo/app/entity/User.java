@@ -8,6 +8,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
@@ -35,6 +37,7 @@ import java.util.List;
 @Entity
 public class User {
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", nullable = false, length = 30)
     String id;
 
@@ -118,6 +121,14 @@ public class User {
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     @JsonBackReference
     List<UserProgrammingTool> userProgrammingTools;
+
+//    @OneToMany(mappedBy = "requester", fetch = FetchType.LAZY)
+//    @JsonBackReference
+//    List<ProgrammingTool> programmingTools;
+//
+//    @OneToMany(mappedBy = "requester", fetch = FetchType.LAZY)
+//    @JsonBackReference
+//    List<AppTool> appTools;
 
     @Column(name = "department_accept_by", length = 40)
     String departmentAcceptBy;

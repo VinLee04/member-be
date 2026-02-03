@@ -54,5 +54,4 @@ public class Department {
     @OneToMany(mappedBy = "department", fetch = FetchType.LAZY)
     List<User> users;
 
-
 }

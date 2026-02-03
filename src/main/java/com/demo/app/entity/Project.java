@@ -69,7 +69,6 @@ public class Project {
     @Column(name = "active")
     boolean active;
 
-
     @OneToMany(mappedBy = "project", fetch = FetchType.LAZY)
     List<ProjectProgrammingTool> projectProgrammingTools;
 }

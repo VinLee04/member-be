@@ -10,12 +10,11 @@ import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
-import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.stereotype.Service;
 
-import javax.crypto.SecretKey;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Optional;
@@ -26,15 +25,15 @@ import static org.springframework.security.core.context.SecurityContextHolder.ge
 public class SecurityUtil {
     public static final MacAlgorithm JWT_ALGORITHM = MacAlgorithm.HS256;
     private final JwtEncoder jwtEncoder;
-    private final SecretKey secretKey;
+    private final JwtDecoder jwtDecoder;
     @Value("${jwt.access-token-expiration}")
     private long jwtAccessTokenExpiration;
     @Value("${jwt.refresh-token-expiration}")
     private long jwtRefreshTokenExpiration;
 
-    public SecurityUtil(JwtEncoder jwtEncoder, SecretKey secretKey) {
+    public SecurityUtil(JwtEncoder jwtEncoder, JwtDecoder jwtDecoder) {
         this.jwtEncoder = jwtEncoder;
-        this.secretKey = secretKey;
+        this.jwtDecoder = jwtDecoder;
     }
 
     /**
@@ -90,8 +89,6 @@ public class SecurityUtil {
     }
 
     public boolean checkValidRefreshToken(String refreshToken) {
-        NimbusJwtDecoder jwtDecoder =
-                NimbusJwtDecoder.withSecretKey(secretKey).macAlgorithm(JWT_ALGORITHM).build();
         try {
             Jwt jwt = jwtDecoder.decode(refreshToken);
             return jwt.getExpiresAt()!=null && jwt.getExpiresAt().isAfter(Instant.now());

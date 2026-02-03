@@ -46,9 +46,10 @@ public class SecurityConfiguration {
         });
 
         // Config authorization
-        httpSecurity.authorizeHttpRequests(authorize -> authorize.requestMatchers("/auth/**")
+        httpSecurity.authorizeHttpRequests(authorize -> authorize.requestMatchers("/auth/**", "/upload/**")
                         .permitAll()
                         .anyRequest()
+//                        .authenticated())
                         .permitAll())
                 .sessionManagement(session -> session.sessionCreationPolicy(STATELESS))
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(withDefaults())

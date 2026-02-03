@@ -3,6 +3,7 @@ package com.demo.app.service;
 import com.demo.app.dto.request.department.MoveUserToAnotherDepartmentReq;
 import com.demo.app.dto.response.user.UserInfoRes;
 import com.demo.app.dto.response.user.UserManagementRes;
+import com.demo.app.dto.response.user.UserShortInfoRes;
 import com.demo.app.entity.User;
 import com.demo.app.exception.AppException;
 import com.demo.app.exception.ErrorCode;
@@ -100,8 +101,10 @@ public class UserService {
     }
 
     private User getCurrentUser() {
-        return getById(SecurityUtil.getCurrentUserLogin()
-                .orElseThrow(() -> new AppException(ErrorCode.UNAUTHENTICATED)));
+        String email = SecurityUtil.getCurrentUserLogin()
+                .orElseThrow(() -> new AppException(ErrorCode.UNAUTHENTICATED));
+
+        return userRepository.findByEmail(email).orElseThrow(() -> new AppException(ErrorCode.UNAUTHENTICATED));
     }
 
     public void removeListUsersDepartment(List<String> userIds) {
@@ -117,12 +120,6 @@ public class UserService {
         return userRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
     }
 
-    public UserInfoRes getProfile() {
-        String email = SecurityUtil.getCurrentUserLogin().orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
-        User user = getByEmail(email);
-        return userMapper.toUserInfoRes(user);
-    }
-
     public List<UserManagementRes> getAllUserForManagement() {
         return userRepository.findAll().stream().map(userMapper::toUserManagementRes).toList();
     }
@@ -130,11 +127,19 @@ public class UserService {
     public void setUserAsLeaderOfDepartment(String userId, int departmentId) {
         checkRoleLeaderAdminAndGetCurrentUser();
 
+        if (!getCurrentUser().getRole().getName().equals(RoleType.ADMIN)) {
+            throw new AppException(ErrorCode.UNAUTHORIZED);
+        }
+
         User normalUser = getById(userId);
         if (!normalUser.getRole().getName().equals(RoleType.LEADER)) {
             normalUser.setRole(roleService.getByName(RoleType.LEADER));
             userRepository.save(normalUser);
         }
         departmentService.saveUserAsLeader(departmentId, normalUser);
+    }
+
+    public List<UserShortInfoRes> getAllUsersHaveNotJoinDepartmentYet() {
+        return userRepository.getAllShortInfoNotInDepartment();
     }
 }

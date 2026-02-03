@@ -43,6 +43,6 @@ public class UserPosition {
     Position position;
 
     public UserPositionRes toUserPositionResponse() {
-        return new UserPositionRes(id, position.getId());
+        return new UserPositionRes(id, position.getName());
     }
 }

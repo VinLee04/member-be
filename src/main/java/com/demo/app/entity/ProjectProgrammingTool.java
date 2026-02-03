@@ -38,14 +38,6 @@ public class ProjectProgrammingTool {
     @JoinColumn(name = "programming_tool_id")
     ProgrammingTool programmingTool;
 
-    @ManyToOne
-    @JoinColumn(name = "position_id")
-    Position position;
-
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-    User user;
-
     @Column(name = "description", length = 50)
     String description;
 

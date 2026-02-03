@@ -19,6 +19,6 @@ public class DepartmentManagementRes {
     String leaderName;
     String leaderAvatar;
     int totalProject;
-    boolean active;
+    String active;
     List<UserManagementSubRes> members;
 }

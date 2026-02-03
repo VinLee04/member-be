@@ -3,6 +3,7 @@ package com.demo.app.controller;
 import com.demo.app.dto.common.ApiResponse;
 import com.demo.app.dto.response.user.UserInfoRes;
 import com.demo.app.dto.response.user.UserManagementRes;
+import com.demo.app.dto.response.user.UserShortInfoRes;
 import com.demo.app.service.UserService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +26,11 @@ public class UserController {
     @GetMapping("/management")
     public ApiResponse<List<UserManagementRes>> getAllUserForManagement() {
         return ApiResponse.<List<UserManagementRes>>builder().data(userService.getAllUserForManagement()).build();
+    }
+
+    @GetMapping("/not-in-department")
+    public ApiResponse<List<UserShortInfoRes>> getAllUsersHaveNotJoinDepartmentYet() {
+        return ApiResponse.<List<UserShortInfoRes>>builder().data(userService.getAllUsersHaveNotJoinDepartmentYet()).build();
     }
 
     @GetMapping("/{id}")

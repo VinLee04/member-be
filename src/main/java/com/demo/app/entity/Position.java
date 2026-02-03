@@ -25,6 +25,10 @@ import lombok.experimental.FieldDefaults;
 public class Position {
 
     @Id
-    @Column(name = "id", length = 30, nullable = false, unique = true)
-    String id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    Integer id;
+
+    @Column(name = "name", length = 30, nullable = false, unique = true)
+    String name;
 }

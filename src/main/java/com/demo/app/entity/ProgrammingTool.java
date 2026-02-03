@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -28,4 +30,11 @@ public class ProgrammingTool {
 
     @Column(name = "description", length = 200)
     String description;
+
+    @OneToOne
+    @JoinColumn(name = "requester_id", referencedColumnName = "id")
+    User requester;
+
+    @Column(name = "is_accepted")
+    Boolean isAccepted;
 }

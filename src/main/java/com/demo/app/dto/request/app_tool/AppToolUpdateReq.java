@@ -13,4 +13,5 @@ public class AppToolUpdateReq {
     int id;
     String name;
     String description;
+    boolean isAccepted;
 }

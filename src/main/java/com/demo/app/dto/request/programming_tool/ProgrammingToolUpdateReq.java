@@ -12,4 +12,5 @@ public class ProgrammingToolUpdateReq {
     int id;
     String name;
     String description;
+    boolean isAccepted;
 }

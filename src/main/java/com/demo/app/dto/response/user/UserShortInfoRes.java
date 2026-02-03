@@ -1,15 +1,16 @@
-package com.demo.app.dto.request.position;
+package com.demo.app.dto.response.user;
 
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
-import java.util.List;
-
 @Getter
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class PositionReq {
-    List<String> positionNames;
+public class UserShortInfoRes {
+    String id;
+    String username;
+    String email;
+    String avatar;
 }

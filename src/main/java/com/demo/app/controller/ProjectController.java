@@ -9,6 +9,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -36,5 +37,6 @@ public class ProjectController {
     public ApiResponse<List<StringStringRes>> getListIdAndNameWhenActive() {
         return ApiResponse.<List<StringStringRes>>builder().data(service.getListIdAndNameWhenActive()).build();
     }
+    
 }
 

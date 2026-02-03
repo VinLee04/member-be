@@ -23,8 +23,8 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class FileStorageService {
 
-    private Path fileStorageLocation;
     private static final Logger log = LoggerFactory.getLogger(FileStorageService.class);
+    private Path fileStorageLocation;
 
     @PostConstruct
     public void init() {
@@ -33,7 +33,7 @@ public class FileStorageService {
         try {
             Files.createDirectories(this.fileStorageLocation);
         } catch (IOException ex) {
-            throw new AppException(ErrorCode.FILE_EMPTY,ex.getMessage());
+            throw new AppException(ErrorCode.FILE_EMPTY, ex.getMessage());
         }
     }
 
@@ -44,9 +44,7 @@ public class FileStorageService {
                 throw new AppException(ErrorCode.FILE_EMPTY);
             }
 
-            String newFileName = id +
-                    fileName.substring(fileName.lastIndexOf("."));
-
+            String newFileName = id + fileName.substring(fileName.lastIndexOf("."));
 
             Path targetLocation = this.fileStorageLocation.resolve(subDirectory.getValue());
             Files.createDirectories(targetLocation);
@@ -57,6 +55,15 @@ public class FileStorageService {
 
             return '/' + subDirectory.getValue() + '/' + newFileName;
 
+        } catch (IOException ex) {
+            throw new AppException(ErrorCode.FILE_EMPTY, ex.getMessage());
+        }
+    }
+
+    public void deleteFileByPath(String path) {
+        try {
+            Path url = this.fileStorageLocation.resolve(path.substring(1));
+            Files.delete(url);
         } catch (IOException ex) {
             throw new AppException(ErrorCode.FILE_EMPTY, ex.getMessage());
         }
@@ -97,7 +104,7 @@ public class FileStorageService {
         }
     }
 
-    public String storeChildFilesByName(String id, List<String> childId , List<MultipartFile> files, DirNameEnum subDirectory) throws Exception {
+    public String storeChildFilesByName(String id, List<String> childId, List<MultipartFile> files, DirNameEnum subDirectory) throws Exception {
         StringBuilder filePaths = new StringBuilder();
         int fileCount = Math.min(childId.size(), files.size());
 
@@ -111,8 +118,7 @@ public class FileStorageService {
                 }
 
 
-                String newFileName = id + "-" + childId.get(i) +
-                        fileName.substring(fileName.lastIndexOf("."));
+                String newFileName = id + "-" + childId.get(i) + fileName.substring(fileName.lastIndexOf("."));
 
                 Path targetLocation = this.fileStorageLocation.resolve(subDirectory.getValue());
                 Files.createDirectories(targetLocation);
@@ -126,7 +132,7 @@ public class FileStorageService {
             return filePaths.toString().trim();
 
         } catch (IOException ex) {
-            throw new AppException(ErrorCode.FILE_EMPTY,ex.getMessage());
+            throw new AppException(ErrorCode.FILE_EMPTY, ex.getMessage());
         }
     }
 }

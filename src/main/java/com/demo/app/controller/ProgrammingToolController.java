@@ -1,8 +1,10 @@
 package com.demo.app.controller;
 
 import com.demo.app.dto.common.ApiResponse;
+import com.demo.app.dto.common.IntStringRes;
 import com.demo.app.dto.request.programming_tool.ProgrammingToolCreationReq;
 import com.demo.app.dto.request.programming_tool.ProgrammingToolUpdateReq;
+import com.demo.app.dto.response.programming_tool.ProgrammingToolManagementRes;
 import com.demo.app.dto.response.programming_tool.ProgrammingToolRes;
 import com.demo.app.service.ProgrammingToolService;
 import lombok.AccessLevel;
@@ -25,9 +27,14 @@ import java.util.List;
 public class ProgrammingToolController {
     ProgrammingToolService service;
 
-    @GetMapping
-    public ApiResponse<List<ProgrammingToolRes>> getAllProgrammingTools() {
-        return ApiResponse.<List<ProgrammingToolRes>>builder().data(service.getAll()).build();
+    @GetMapping("/management")
+    public ApiResponse<List<ProgrammingToolManagementRes>> getAllProgrammingTools() {
+        return ApiResponse.<List<ProgrammingToolManagementRes>>builder().data(service.getAllManagement()).build();
+    }
+
+    @GetMapping("/key")
+    public ApiResponse<List<IntStringRes>> getListIdAndName() {
+        return ApiResponse.<List<IntStringRes>>builder().data(service.getListIdAndName()).build();
     }
 
     @PostMapping
@@ -40,14 +47,15 @@ public class ProgrammingToolController {
         return ApiResponse.<ProgrammingToolRes>builder().data(service.updateOne(updateReq)).build();
     }
 
+    @PutMapping("/accept")
+    public ApiResponse<Void> acceptListByIds(@RequestBody List<Integer> ids) {
+        service.acceptListByIds(ids);
+        return ApiResponse.<Void>builder().build();
+    }
+
     @DeleteMapping
     public ApiResponse<List<String>> deleteListProgrammingToolByIds(@RequestBody List<Integer> programmingToolIds) {
         return ApiResponse.<List<String>>builder().data(service.deleteList(programmingToolIds)).build();
     }
 
-
-//    @PostMapping
-//    public ApiResponse<List<ProgrammingToolResponse>> createListLanguages(@RequestBody List<ProgrammingToolCreationRequest> creationRequests) {
-//        return ApiResponse.<List<ProgrammingToolResponse>>builder().data(programmingToolService.createList(creationRequests)).build();
-//    }
 }

@@ -89,7 +89,7 @@ public abstract class UserMapper {
                 .nationality(isNationalitySelected ? userLanguages.get(0).getLanguage().getId() : "")
                 .flag(isNationalitySelected ? userLanguages.get(0).getLanguage().getFlag() : "")
 
-                .positions(u.getUserPositions().stream().map(p -> p.getPosition().getId()).toList())
+                .positions(u.getUserPositions().stream().map(p -> p.getPosition().getName()).toList())
                 .totalAppTool((short) u.getUserAppTools().stream().map(at -> at.getAppTool().getName()).count())
                 .totalProgrammingTool((short) u.getUserProgrammingTools().stream().map(pt -> pt.getProgrammingTool().getName()).count())
                 .totalProject(projectRepository.getTotalProjectByUserId(u.getId()))

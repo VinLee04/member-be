@@ -1,7 +1,7 @@
 package com.demo.app.controller;
 
 import com.demo.app.dto.common.ApiResponse;
-import com.demo.app.dto.request.position.PositionReq;
+import com.demo.app.dto.request.position.PositionCreationReq;
 import com.demo.app.dto.response.position.PositionRes;
 import com.demo.app.service.PositionService;
 import lombok.AccessLevel;
@@ -27,18 +27,19 @@ public class PositionController {
 
     PositionService positionService;
 
-    @GetMapping
+    @GetMapping("/management")
     public ApiResponse<List<PositionRes>> getAllPositions() {
         return ApiResponse.<List<PositionRes>>builder().data(positionService.getAll()).build();
     }
 
     @PostMapping
-    public ApiResponse<List<String>> createListPosition(@RequestBody PositionReq positionReq) {
-        return ApiResponse.<List<String>>builder().data(positionService.createList(positionReq)).build();
+    public ApiResponse<List<String>> createListPosition(@RequestBody List<String> positionCreationReq) {
+        return ApiResponse.<List<String>>builder().data(positionService.createList(positionCreationReq)).build();
     }
 
     @DeleteMapping
-    public ApiResponse<List<String>> deleteListPosition(@RequestBody PositionReq positionReq) {
-        return ApiResponse.<List<String>>builder().data(positionService.deleteList(positionReq)).build();
+    public ApiResponse<Void> deleteListPosition(@RequestBody List<Integer> positionIds) {
+        positionService.deleteList(positionIds);
+        return ApiResponse.<Void>builder().build();
     }
 }

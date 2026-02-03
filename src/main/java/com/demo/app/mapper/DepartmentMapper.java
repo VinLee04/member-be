@@ -26,8 +26,14 @@ public abstract class DepartmentMapper {
     private DepartmentRepository departmentRepository;
 
     // missing totalProject and members attributes
+    @Mapping(target = "totalProject", ignore = true)
+    @Mapping(target = "members", ignore = true)
+    @Mapping(target = "active", expression = "java(department.isActive() ? \"AVAILABLE\" : \"DISABLED\")")
     abstract DepartmentManagementRes departmentToDepartmentManagementRes(Department department);
 
+    @Mapping(target = "totalProject", ignore = true)
+    @Mapping(target = "totalMember", ignore = true)
+    @Mapping(target = "totalFree", ignore = true)
     abstract DepartmentRes departmentToDepartmentRes(Department department);
 
     public DepartmentManagementRes entityToEntityManagementRes(Department department) {
@@ -74,6 +80,7 @@ public abstract class DepartmentMapper {
         return response;
     }
 
+    @Mapping(target = "id", ignore = true)
     @Mapping(target = "users", expression = "java(getUsersByUserIds(creationReq.getUserIds(), username))")
     public abstract Department creationToEntity(DepartmentCreationRequest creationReq, String username);
 
